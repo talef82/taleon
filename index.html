@@ -1117,7 +1117,7 @@ footer .eng{font-family:"Instrument Serif";font-style:italic;font-size:1.15rem;c
     if(!window.SC||!SC.Widget){if(noteEl)noteEl.textContent="The player couldn't load here — use the SoundCloud link below.";return;}
     var widget=SC.Widget(frame);
     var ready=false,currentIdx=-1,duration=0,wantedIdx=-1,pendingIdx=-1,correcting=false;
-    function markActive(){items.forEach(function(li,i){li.classList.toggle("active",i===currentIdx);});var act=listEl?listEl.querySelector("li.active"):null;if(act&&act.scrollIntoView){try{act.scrollIntoView({block:"nearest"});}catch(e){}}}
+    function markActive(){items.forEach(function(li,i){li.classList.toggle("active",i===currentIdx);});var act=listEl?listEl.querySelector("li.active"):null;if(act&&listEl){try{listEl.scrollTop=Math.max(0,act.offsetTop-listEl.clientHeight/2+act.clientHeight/2);}catch(e){}}}
     function refreshCurrent(){
       widget.getCurrentSound(function(snd){
         if(snd){titleEl.textContent=snd.title||defaultTitle;subEl.textContent=(snd.user&&snd.user.username)?snd.user.username+" · SoundCloud":"SoundCloud";}
